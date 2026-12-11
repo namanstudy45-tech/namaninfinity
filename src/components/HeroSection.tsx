@@ -37,7 +37,7 @@ export function HeroSection() {
       >
         {!backdropFailed && (
           <img
-            src="/src/assets/images/twilight_cinema_horizon_1797002962648.jpg"
+            src="./src/assets/images/twilight_cinema_horizon_1797002962648.jpg"
             alt=""
             referrerPolicy="no-referrer"
             onError={() => setBackdropFailed(true)}

@@ -26,7 +26,7 @@ export function SakuraBokehBackground() {
     >
       {/* Unified Twilight Sky Horizon Backdrop shared across all sections */}
       <img
-        src="/src/assets/images/twilight_cinema_horizon_1797002962648.jpg"
+        src="./src/assets/images/twilight_cinema_horizon_1797002962648.jpg"
         alt=""
         referrerPolicy="no-referrer"
         className="h-full w-full object-cover object-bottom opacity-40 scale-105"

@@ -51,8 +51,8 @@ export const PROFILE = {
     'Making everyday life easier through practical technology—designing calm, human-centered AI systems and leading products at KLYVEN.',
   bio:
     'Focused on building AI-native software, I turn ambitious ideas into grounded, useful tools people actually enjoy using every day.',
-  avatarUrl: '/assets/aistudio/WhatsApp_Image_2026-12-11_at_21.30.11_31bc1f9a.jpeg',
-  klyvenEmblemUrl: '/src/assets/images/klyven_emblem_1797001589215.jpg',
+  avatarUrl: './assets/aistudio/WhatsApp_Image_2026-12-11_at_21.30.11_31bc1f9a.jpeg',
+  klyvenEmblemUrl: './src/assets/images/klyven_emblem_1797001589215.jpg',
   klyvenHandle: '@klyvenofficial',
   klyvenUrl: 'https://klyven.qzz.io',
 };
@@ -167,7 +167,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Personalized AI-Integrated Desktop Operating System',
     category: 'Flagship Initiative',
     featured: true,
-    imageUrl: '/src/assets/images/pikoo_os_preview_1797001588951.jpg',
+    imageUrl: './src/assets/images/pikoo_os_preview_1797001588951.jpg',
     imageAlt: 'Pikoo OS translucent desktop workspace concept interface',
     summary:
       'A calm, adaptive desktop operating system built under KLYVEN that learns from your daily workflow, shapes its interface around your focus, and keeps an intelligent assistant seamlessly within reach.',
@@ -184,7 +184,7 @@ export const PROJECTS: ProjectItem[] = [
     name: 'ClassSync',
     tagline: 'AI Teaching & Learning Companion for Schools',
     category: 'Education Technology',
-    imageUrl: '/src/assets/images/classsync_preview_1797001590901.jpg',
+    imageUrl: './src/assets/images/classsync_preview_1797001590901.jpg',
     imageAlt: 'ClassSync structured study notes and visual classroom hub',
     summary:
       'An AI-powered classroom companion that captures live teaching sessions and converts them into clear, structured study guides, visual diagrams, and actionable homework tasks.',
