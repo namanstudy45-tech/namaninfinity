@@ -14,5 +14,4 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-# Uncomment and replace with your live domain once deployed:
-# Sitemap: https://your-domain-or-github-pages-url/sitemap.xml
+Sitemap: https://namaninfinity.qd.je/sitemap.xml

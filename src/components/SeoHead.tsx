@@ -22,13 +22,6 @@ export function SeoHead() {
       window.location.hostname === 'localhost' ||
       window.location.hostname === '127.0.0.1';
 
-    if (!isLocalhost && window.location.protocol === 'http:') {
-      window.location.replace(
-        `https://${window.location.host}${window.location.pathname}${window.location.search}${window.location.hash}`,
-      );
-      return;
-    }
-
     const protocol = isLocalhost ? window.location.protocol : 'https:';
     const canonicalUrl = `${protocol}//${window.location.host}${window.location.pathname}`;
     const absoluteAvatarUrl = new URL(PROFILE.avatarUrl, canonicalUrl).href;
