@@ -8,6 +8,7 @@ import { KlyvenShowcaseSection } from './components/KlyvenShowcaseSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TeamGratitudeSection } from './components/TeamGratitudeSection';
 import { AskNamanSection } from './components/AskNamanSection';
+import { CinemaMarqueeDivider } from './components/CinemaMarqueeDivider';
 import { SeoHead } from './components/SeoHead';
 import { PROFILE } from './data/portfolioData';
 
@@ -34,6 +35,7 @@ export default function App() {
 
       <main>
         <HeroSection />
+        <CinemaMarqueeDivider />
         <AboutAndSkillsSection />
         <AchievementsSection />
         <KlyvenShowcaseSection />
@@ -48,7 +50,7 @@ export default function App() {
             © {new Date().getFullYear()} {PROFILE.name} ({PROFILE.handle}) ·
             Founder of KLYVEN
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
             <a
               href={PROFILE.instagramUrl}
               target="_blank"
@@ -56,6 +58,20 @@ export default function App() {
               className="hover:text-amber-300 transition-colors"
             >
               Instagram
+            </a>
+            <a
+              href={PROFILE.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-300 transition-colors"
+            >
+              X ({PROFILE.xHandle})
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="hover:text-amber-300 transition-colors"
+            >
+              Email
             </a>
             <a
               href={PROFILE.klyvenUrl}

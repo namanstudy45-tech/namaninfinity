@@ -14,10 +14,11 @@ export function HeroSection() {
     offset: ['start start', 'end start'],
   });
 
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 90]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.15]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.15]);
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 96]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 44]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -22]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.12]);
 
   const scrollToAbout = () => {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
@@ -33,7 +34,7 @@ export function HeroSection() {
       <motion.div
         aria-hidden="true"
         style={{ scale: bgScale, y: bgY }}
-        className="pointer-events-none absolute inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         {!backdropFailed && (
           <img
@@ -41,12 +42,13 @@ export function HeroSection() {
             alt=""
             referrerPolicy="no-referrer"
             onError={() => setBackdropFailed(true)}
-            className="h-full w-full object-cover object-center opacity-85"
+            className="h-full w-full object-cover object-center opacity-90"
           />
         )}
-        {/* Measured cinema scrim blending into the unified twilight sky below */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0b101b]/45 via-transparent to-[#0b101b]/65" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0b101b]/75 via-[#0b101b]/30 to-transparent" />
+        {/* Measured cinema scrim + warm horizon luminance */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0b101b]/55 via-[#0b101b]/15 to-[#0b101b]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b101b]/82 via-[#0b101b]/35 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0b101b] to-transparent" />
       </motion.div>
 
       <motion.div
@@ -54,39 +56,63 @@ export function HeroSection() {
         className="relative z-10 mx-auto max-w-6xl w-full px-4 sm:px-6 py-16 sm:py-24"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left: Monumental Editorial Title */}
+          {/* Left: Monumental Film-Title Editorial Opening */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-xs sm:text-sm font-medium tracking-wide text-amber-300/95"
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-flex items-center gap-3 text-xs sm:text-sm font-medium tracking-wide text-amber-300/95"
             >
-              {PROFILE.name} · {PROFILE.handle}
-            </motion.p>
+              <motion.span
+                aria-hidden="true"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="hidden sm:inline-block h-px w-8 origin-left bg-gradient-to-r from-amber-300 to-amber-200/20"
+              />
+              <span>
+                {PROFILE.name} · {PROFILE.handle}
+              </span>
+            </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
+            <h1 className="mt-5 text-balance font-display text-4xl sm:text-6xl lg:text-[4.4rem] font-semibold tracking-tight text-slate-50 leading-[1.03]">
+              <span className="block overflow-hidden pb-1">
+                <motion.span
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{
+                    duration: 0.95,
+                    delay: 0.1,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="block"
+                >
+                  Welcome to the world of
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-1.5">
+                <motion.span
+                  initial={{ y: '105%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{
+                    duration: 1.0,
+                    delay: 0.22,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="block italic font-normal text-amber-200 drop-shadow-[0_6px_28px_rgba(251,191,36,0.22)]"
+                >
+                  Naman Infinity
+                </motion.span>
+              </span>
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{
                 duration: 0.9,
-                delay: 0.12,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-4 text-balance font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold tracking-tight text-slate-50 leading-[1.03]"
-            >
-              Welcome to the world of{' '}
-              <span className="italic font-normal text-amber-200">
-                Naman Infinity
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.85,
-                delay: 0.24,
+                delay: 0.34,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="mt-6 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg leading-relaxed text-slate-200/90"
@@ -106,8 +132,8 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.8,
-                delay: 0.36,
+                duration: 0.85,
+                delay: 0.46,
                 ease: [0.16, 1, 0.3, 1],
               }}
               className="mt-9 flex justify-center lg:justify-start"
@@ -115,35 +141,37 @@ export function HeroSection() {
               <button
                 type="button"
                 onClick={scrollToAbout}
-                className="inline-flex items-center gap-3 min-h-[44px] px-5 py-2.5 rounded-xl glass-panel-subtle text-sm font-medium text-slate-100 hover:text-amber-300 hover:border-amber-300/40 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="group inline-flex items-center gap-3 min-h-[44px] px-5 py-2.5 rounded-xl glass-panel-subtle text-sm font-medium text-slate-100 hover:text-amber-300 hover:border-amber-300/45 hover:shadow-[0_0_28px_rgba(251,191,36,0.16)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 <span>Scroll to enter</span>
-                <ArrowDown className="h-4 w-4 text-amber-300" />
+                <ArrowDown className="h-4 w-4 text-amber-300 transition-transform duration-200 group-hover:translate-y-0.5" />
               </button>
             </motion.div>
           </div>
 
-          {/* Right: Suspended 3D Glass @naman.infinity Artifact */}
+          {/* Right: Suspended 3D Glass @naman.infinity Artifact with counter-parallax */}
           <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.94, filter: 'blur(8px)' }}
+            style={{ y: portraitY }}
+            initial={{ opacity: 0, y: 32, scale: 0.94, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             transition={{
-              duration: 0.95,
-              delay: 0.18,
+              duration: 1.05,
+              delay: 0.2,
               ease: [0.16, 1, 0.3, 1],
             }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <div className="relative w-full max-w-[320px] sm:max-w-[350px]">
+              {/* Dual warm/cool cinematic rim light behind portrait card */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-tr from-amber-400/20 via-sky-300/10 to-transparent blur-2xl"
+                className="pointer-events-none absolute -inset-7 rounded-[42px] bg-gradient-to-tr from-amber-400/25 via-sky-300/12 to-amber-100/10 blur-3xl"
               />
 
               <TiltGlassCard maxTilt={10} className="p-5 sm:p-6">
                 <div className="flex flex-col items-center text-center">
-                  <div className="relative h-44 w-44 sm:h-52 sm:w-52 rounded-2xl p-1 bg-gradient-to-br from-amber-200/60 via-white/20 to-sky-300/40 shadow-2xl shadow-black/50">
-                    <div className="h-full w-full overflow-hidden rounded-[13px] bg-slate-900 flex items-center justify-center">
+                  <div className="relative h-44 w-44 sm:h-52 sm:w-52 rounded-2xl p-[3px] bg-gradient-to-br from-amber-200/80 via-white/25 to-sky-300/45 shadow-2xl shadow-black/60">
+                    <div className="relative h-full w-full overflow-hidden rounded-[13px] bg-slate-900 flex items-center justify-center">
                       {!avatarFailed ? (
                         <img
                           src={PROFILE.avatarUrl}
@@ -162,6 +190,11 @@ export function HeroSection() {
                           </span>
                         </div>
                       )}
+                      {/* Subtle cinema bottom-edge sheen inside portrait frame */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b101b]/30 via-transparent to-amber-100/10"
+                      />
                     </div>
                   </div>
 
@@ -178,6 +211,15 @@ export function HeroSection() {
                     <p className="mt-1 text-xs font-medium text-slate-300/85">
                       {PROFILE.name} · Founder of KLYVEN
                     </p>
+                    <a
+                      href={PROFILE.xUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md px-1"
+                    >
+                      <span>X · {PROFILE.xHandle}</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
                   </div>
                 </div>
               </TiltGlassCard>

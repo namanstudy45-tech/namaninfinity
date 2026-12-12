@@ -123,6 +123,15 @@ export function AskNamanSection() {
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                         <a
+                          href={PROFILE.xUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg border border-white/15 bg-slate-800/80 hover:border-amber-300/40 hover:text-amber-300 text-xs font-semibold text-slate-100 transition-colors whitespace-nowrap"
+                        >
+                          <span>X ({PROFILE.xHandle})</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                        <a
                           href={`mailto:${PROFILE.email}`}
                           className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg border border-white/15 bg-slate-800/80 hover:border-amber-300/40 hover:text-amber-300 text-xs font-semibold text-slate-100 transition-colors whitespace-nowrap"
                         >

@@ -83,8 +83,8 @@ const KNOWLEDGE_RULES: KnowledgeRule[] = [
       'I am Naman Sharma (@naman.infinity)—an AI systems builder, product strategist, and founder of KLYVEN. My goal is making everyday life easier through calm, practical technology.',
   },
   {
-    keywords: ['contact', 'reach', 'email', 'mail', 'insta', 'instagram', 'dm', 'message', 'hire', 'collab'],
-    answer: `You can reach me directly on Instagram (${PROFILE.handle}) or by email at ${PROFILE.email}. I'd love to hear from you!`,
+    keywords: ['contact', 'reach', 'email', 'mail', 'insta', 'instagram', 'x', 'twitter', 'namanyou345', 'dm', 'message', 'hire', 'collab'],
+    answer: `You can reach me directly on Instagram (${PROFILE.handle}), on X (${PROFILE.xHandle}), or by email at ${PROFILE.email}. I'd love to hear from you!`,
     includeContactLinks: true,
   },
   {
@@ -112,7 +112,7 @@ export function getNamanReply(rawQuestion: string): ChatbotReply {
   }
 
   return {
-    text: `I don't have a built-in answer for that one yet—feel free to message me directly on Instagram (${PROFILE.handle}) or email me at ${PROFILE.email} and I'll reply personally!`,
+    text: `I don't have a built-in answer for that one yet—feel free to message me directly on Instagram (${PROFILE.handle}), X (${PROFILE.xHandle}), or email me at ${PROFILE.email} and I'll reply personally!`,
     includeContactLinks: true,
   };
 }

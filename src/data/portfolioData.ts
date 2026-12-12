@@ -42,6 +42,8 @@ export interface TeamMember {
 export const PROFILE = {
   handle: '@naman.infinity',
   instagramUrl: 'https://instagram.com/naman.infinity',
+  xHandle: '@Namanyou345',
+  xUrl: 'https://x.com/Namanyou345',
   email: 'namanstudy45@gmail.com',
   name: 'Naman Sharma',
   headline: 'Welcome to the world of Naman Infinity',
