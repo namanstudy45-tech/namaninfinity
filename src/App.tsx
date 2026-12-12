@@ -8,6 +8,7 @@ import { KlyvenShowcaseSection } from './components/KlyvenShowcaseSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { TeamGratitudeSection } from './components/TeamGratitudeSection';
 import { AskNamanSection } from './components/AskNamanSection';
+import { SeoHead } from './components/SeoHead';
 import { PROFILE } from './data/portfolioData';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#0b101b] text-slate-100">
+      <SeoHead />
       {/* Cinematic twilight scroll progress hairline */}
       <motion.div
         aria-hidden="true"
