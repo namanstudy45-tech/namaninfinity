@@ -1,17 +1,31 @@
-# robots.txt for Naman Sharma — Founder of KLYVEN (Naman Infinity)
+# robots.txt — Naman Sharma · Founder of KLYVEN (Naman Infinity)
+# Official website: https://namanstudy45-tech.github.io/namaninfinity/
+
 User-agent: *
 Allow: /
 
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
 Allow: /
 
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
 Allow: /
 
 Sitemap: https://namanstudy45-tech.github.io/namaninfinity/sitemap.xml
