@@ -58,25 +58,24 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: Monumental Film-Title Editorial Opening */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-3 text-xs sm:text-sm font-medium tracking-wide text-amber-300/95"
-            >
+            <h1 className="mt-2 text-balance font-display text-4xl sm:text-6xl lg:text-[4.4rem] font-semibold tracking-tight text-slate-50 leading-[1.03]">
               <motion.span
-                aria-hidden="true"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                className="hidden sm:inline-block h-px w-8 origin-left bg-gradient-to-r from-amber-300 to-amber-200/20"
-              />
-              <span>
-                {PROFILE.name} · {PROFILE.handle}
-              </span>
-            </motion.div>
-
-            <h1 className="mt-5 text-balance font-display text-4xl sm:text-6xl lg:text-[4.4rem] font-semibold tracking-tight text-slate-50 leading-[1.03]">
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="mb-4 inline-flex items-center gap-3 font-sans text-xs sm:text-sm font-medium tracking-wide text-amber-300/95"
+              >
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  className="hidden sm:inline-block h-px w-8 origin-left bg-gradient-to-r from-amber-300 to-amber-200/20"
+                />
+                <span>
+                  {PROFILE.name} · {PROFILE.handle}
+                </span>
+              </motion.span>
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   initial={{ y: '105%', opacity: 0 }}

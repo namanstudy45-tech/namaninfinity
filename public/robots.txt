@@ -1,4 +1,4 @@
-# robots.txt for Naman Sharma (Naman Infinity) — Official Portfolio
+# robots.txt for Naman Sharma — Founder of KLYVEN (Naman Infinity)
 User-agent: *
 Allow: /
 

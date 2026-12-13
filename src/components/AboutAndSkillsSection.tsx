@@ -191,7 +191,7 @@ export function AboutAndSkillsSection() {
         <CinematicReveal className="lg:col-span-6 space-y-6" delay={0.1}>
           <div>
             <p className="text-xs font-semibold tracking-wide text-amber-300">
-              About Naman
+              About Naman Sharma
             </p>
             <h2 className="mt-2 text-balance font-display text-3xl sm:text-5xl font-semibold tracking-tight text-slate-50 leading-[1.1]">
               Practical technology with{' '}
