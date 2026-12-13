@@ -14,4 +14,4 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
-Sitemap: https://namaninfinity.qd.je/sitemap.xml
+Sitemap: https://namanstudy45-tech.github.io/namaninfinity/sitemap.xml
